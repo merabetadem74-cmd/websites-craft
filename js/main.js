@@ -18,9 +18,9 @@
     languageSelect.value = lang;
     document.querySelector(".skip").textContent = {ar:"تجاوز إلى المحتوى",fr:"Aller au contenu",en:"Skip to content"}[lang] || "تجاوز إلى المحتوى";
     try { localStorage.setItem("wc-language", lang); } catch (error) {}
-    document.title = lang === "ar" ? "WEBSITES CRAFT | تصميم وتطوير المواقع" :
-      lang === "fr" ? "WEBSITES CRAFT | Conception et développement web" :
-      "WEBSITES CRAFT | Web Design & Development";
+    document.title = lang === "ar" ? "تصميم مواقع إلكترونية في الجزائر | Websites Craft" :
+      lang === "fr" ? "Création de sites web en Algérie | Websites Craft" :
+      "Web Design in Algeria | Websites Craft";
   }
 
   let savedLanguage = "ar";
