@@ -25,7 +25,7 @@ function renderPage(source,lang,page,dict){
   if(!html.includes(marker))throw Error('Contact section not found');
   html=html.replace(marker,()=>faq+'\n    '+marker);
   const navLabels={ar:'أسئلة شائعة',fr:'Questions fréquentes',en:'FAQs'};
-  html=html.replace('</nav>',()=>'<a href="#faq">'+navLabels[lang]+'</a></nav>');
+  html=html.replace('<a href="#contact" data-i18n="navContact">',()=>'<a href="#faq">'+navLabels[lang]+'</a><a href="#contact" data-i18n="navContact">');
   headExtra='<style>.faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}.faq-item{border-top:1px solid var(--line);padding:22px 0}.faq-item h3{font-size:18px;line-height:1.6;margin:0 0 8px}.faq-item p{color:var(--muted);font-size:15px;line-height:1.9;margin:0}.faq-section .text-link{display:inline-block;margin-top:20px}@media(max-width:700px){.faq-grid{grid-template-columns:1fr}}</style>';
  }
  return html.replace(/<\/head>/i,()=>head+headExtra+'\n'+routeScript+'\n</head>');
