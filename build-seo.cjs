@@ -43,7 +43,7 @@ function renderPage(source,lang,page,dict){
  const routeScript=`<script>document.addEventListener('change',function(e){if(e.target.id!=='languageSelect')return;const routes=${JSON.stringify(paths)};const route=routes[e.target.value];if(!route)return;e.stopImmediatePropagation();location.href=route['${page}']+location.search+location.hash;},true);</script>`;
  if(page==='contact'){
   if(!html.includes('</main>'))throw Error('Contact main not found');
-  html=html.replace('</main>',()=>renderPolishedBrief(lang)+'</main>');
+  html=html.replace('</main>',()=>renderJotRequest(lang)+'</main>');
  }
  if(page==='home'){
   const quoteLabels={ar:'اطلب عرض سعر',fr:'Demander un devis',en:'Request a quote'};
